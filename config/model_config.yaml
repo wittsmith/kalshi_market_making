@@ -1,0 +1,75 @@
+# Market making model configuration
+market_making:
+  # Core parameters
+  risk_aversion: 0.001  # γ - risk aversion parameter (much lower for prediction markets)
+  max_inventory: 1000  # Q_max - maximum inventory position
+  min_spread: 0.01  # Minimum spread in price units
+  
+  # Arrival rate modeling
+  arrival_rate:
+    base_rate: 50.0  # A - base arrival rate (much higher for liquid markets)
+    decay_rate: 0.1  # k - decay rate parameter (much lower)
+    update_frequency: "1min"  # How often to update parameters
+    
+  # Volatility estimation
+  volatility:
+    method: "ewma"  # "ewma" or "garch"
+    ewma_alpha: 0.06  # EWMA decay parameter
+    lookback_window: 100  # Number of observations for volatility
+    min_volatility: 0.01  # Minimum volatility floor
+    max_volatility: 1.0  # Maximum volatility cap
+    
+  # Risk management
+  risk_management:
+    inventory_skew_factor: 0.5  # How much to skew quotes based on inventory
+    adverse_selection_threshold: 0.05  # Cancel quotes if external move > 5%
+    volatility_spike_threshold: 2.0  # Volatility spike detection (std devs)
+    
+  # Fee structure
+  fees:
+    kalshi:
+      maker_fee: 0.0  # Maker fee (typically 0)
+      taker_fee: 0.025  # Taker fee (2.5 basis points)
+    polymarket:
+      maker_fee: 0.0
+      taker_fee: 0.01  # 1% taker fee
+
+# Signal engineering parameters
+signals:
+  # Cross-venue basis
+  basis:
+    lookback_window: 60  # minutes
+    min_correlation: 0.3  # Minimum correlation for basis trading
+    
+  # Order flow imbalance
+  ofi:
+    window_size: 10  # minutes
+    min_volume_threshold: 100  # Minimum volume for OFI calculation
+    
+  # Time decay
+  time_decay:
+    cutoff_hours: [24, 12, 6, 1]  # Hours before cutoff to analyze
+    decay_factor: 1.5  # How much to increase risk aversion near cutoff
+
+# Backtesting parameters
+backtesting:
+  # Simulation parameters
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  initial_capital: 100000  # Starting capital
+  transaction_cost: 0.0001  # Additional transaction costs
+  
+  # Performance metrics
+  metrics:
+    - "sharpe_ratio"
+    - "max_drawdown"
+    - "calmar_ratio"
+    - "sortino_ratio"
+    - "information_ratio"
+    
+  # Scenario analysis
+  scenarios:
+    - "normal_market"
+    - "high_volatility"
+    - "low_liquidity"
+    - "adverse_selection"

@@ -1,0 +1,108 @@
+backtesting:
+  end_date: '2024-12-31'
+  initial_capital: 1000
+  metrics:
+  - sharpe_ratio
+  - max_drawdown
+  - calmar_ratio
+  - sortino_ratio
+  - information_ratio
+  scenarios:
+  - normal_market
+  - high_volatility
+  - low_liquidity
+  - adverse_selection
+  start_date: '2024-01-01'
+  transaction_cost: 0.0001
+market_making:
+  arrival_rate:
+    base_rate: 146.19410639021316
+    decay_rate: 0.17692631700445705
+    dynamic:
+      A_max: 153.84349505916308
+      A_min: 60.92910320184748
+      enabled: false
+      mode: inverse
+      scale_k: 0.85250452508326
+      smoothing: 0.8548726275970149
+      window: 5min
+    update_frequency: 1min
+  fees:
+    kalshi:
+      fee_units: bps
+      maker_fee: 0.0
+      taker_fee: 0.0
+    polymarket:
+      maker_fee: 0.0
+      taker_fee: 0.01
+  fill_model:
+    equal_touch_prob: 0.5
+    min_cross_ticks: 0
+    strict_cross: true
+    use_no_prints: false
+  max_inventory: 100
+  max_spread: 0.7287410039835255
+  min_spread: 0.0022144672017402243
+  min_ticks_from_mid: 1
+  momentum:
+    activation_abs: 0.38968661985996234
+    additive_factor: 0.006886833415968244
+    calc: ticks
+    center_shift_kappa: 0.004272678274780098
+    directional_factor: 0.003125658666120298
+    enabled: false
+    lookback_window: 4.0
+    max_multiplier: 2.3193391496171762
+    min_multiplier: 1.0
+    multiplier_factor: 0.7773174622164402
+    suppress_opposite: false
+    suppress_threshold: 1.1264137753255123
+  price_band:
+    enabled: true
+    gate_on: reservation
+    lower: 0.4651376843261088
+    upper: 0.5539788156235763
+  risk_aversion: 0.18900154150869197
+  risk_management:
+    adverse_selection_threshold: 0.01091697251834899
+    enable_center_clamp: true
+    inventory_skew_factor: 0.41394299727504924
+    max_center_offset_ticks: 2.0
+    volatility_spike_threshold: 1.5
+  tick_rounding:
+    mode: outside
+  time_policy:
+    exit_pull: 0.6197917563255477
+    exit_push: 0.6328431710978487
+    exit_start_hours: 9.571264153603071
+    flat_spread:
+      max_multiplier: 1.2329605935631085
+      start_hours: 8.951202722074978
+    suppress_opposite_side: true
+    suppress_threshold: 0.7497535742969691
+  volatility:
+    core_mode: widen
+    ewma_alpha: 0.07266053498091253
+    lookback_window: 62.0
+    max_volatility: 1.0
+    method: ewma
+    min_volatility: 0.01
+  volatility_enhancement:
+    enabled: true
+    max_volatility_contribution: 0.06923759124888942
+    mode: tighten
+    volatility_multiplier: 0.18592970447707483
+signals:
+  basis:
+    lookback_window: 60
+    min_correlation: 0.3
+  ofi:
+    min_volume_threshold: 100
+    window_size: 5
+  time_decay:
+    cutoff_hours:
+    - 24
+    - 12
+    - 6
+    - 1
+    decay_factor: 2.0

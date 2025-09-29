@@ -1,0 +1,65 @@
+# Data source configuration
+data_sources:
+  kalshi:
+    base_url: "https://trading-api.kalshi.com"
+    api_version: "v1"
+    rate_limit: 100  # requests per minute
+    timeout: 30  # seconds
+    
+  polymarket:
+    base_url: "https://clob.polymarket.com"
+    data_api_url: "https://data-api.polymarket.com"
+    rate_limit: 60  # requests per minute
+    timeout: 30  # seconds
+    
+  sportsbook:
+    odds_api:
+      base_url: "https://api.the-odds-api.com"
+      rate_limit: 500  # requests per month (free tier)
+      timeout: 30
+    sportsdataio:
+      base_url: "https://api.sportsdata.io"
+      rate_limit: 1000  # requests per day
+      timeout: 30
+
+# Data storage configuration
+storage:
+  data_dir: "data"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  backtest_dir: "data/backtest_results"
+  
+  # Parquet compression
+  compression: "snappy"
+  
+  # Partitioning
+  partition_by: ["venue", "date"]
+
+# Data processing parameters
+processing:
+  # Time alignment
+  timezone: "UTC"
+  resample_frequency: "1min"
+  
+  # Price processing
+  min_tick_size: 0.01
+  max_price: 0.99
+  min_price: 0.01
+  
+  # Data quality thresholds
+  max_price_change: 0.5  # 50% max price change in single step
+  min_volume_threshold: 1
+  max_missing_data_ratio: 0.1  # 10% max missing data
+
+# Market categories
+market_categories:
+  - "politics"
+  - "sports"
+  - "economics"
+  - "crypto"
+  - "entertainment"
+  - "weather"
+  - "other"
+
+
+

@@ -1,0 +1,80 @@
+{
+  "momentum": {
+    "enabled": false,
+    "calc": "percent",
+    "lookback_window": 3,
+    "activation_abs": 0.2771528236165724,
+    "additive_factor": 0.010818914822606895,
+    "directional_factor": 0.003151924222231703,
+    "center_shift_kappa": 0.006814494866445087,
+    "suppress_opposite": true,
+    "suppress_threshold": 1.4650955472436888,
+    "multiplier_factor": 2.122743670118833,
+    "min_multiplier": 1.0,
+    "max_multiplier": 1.9595921571399997
+  },
+  "arrival": {
+    "base_rate": 189.85624539213148,
+    "decay_rate": 0.12216681466988791,
+    "dynamic": {
+      "enabled": false,
+      "mode": "inverse",
+      "scale_k": 1.3174685771292913,
+      "A_min": 86.27827419176342,
+      "A_max": 218.13731818850246,
+      "window": "1min",
+      "smoothing": 0.8394259627784247
+    }
+  },
+  "spreads": {
+    "min_spread": 0.004433431985650959,
+    "max_spread": 0.7125955950331859,
+    "min_ticks_from_mid": 0
+  },
+  "risk": {
+    "risk_aversion": 0.0675952560248726,
+    "risk_management": {
+      "enable_center_clamp": true,
+      "max_center_offset_ticks": 1,
+      "inventory_skew_factor": 0.3823305308153685,
+      "adverse_selection_threshold": 0.02559404632209037
+    }
+  },
+  "time_policy": {
+    "exit_start_hours": 10.67063547133571,
+    "exit_pull": 0.5124031142294042,
+    "exit_push": 0.7860916263100003,
+    "suppress_opposite_side": true,
+    "suppress_threshold": 0.8626976764988933,
+    "flat_spread": {
+      "start_hours": 7.932566541693958,
+      "max_multiplier": 1.499714610020977
+    }
+  },
+  "volatility": {
+    "ewma_alpha": 0.09791913199779893,
+    "lookback_window": 57,
+    "core_mode": "widen"
+  },
+  "volatility_enhancement": {
+    "enabled": true,
+    "mode": "widen",
+    "volatility_multiplier": 0.25574108876046525,
+    "max_volatility_contribution": 0.04369485718245703
+  },
+  "tick_rounding": {
+    "mode": "outside"
+  },
+  "price_band": {
+    "lower": 0.4698432690471347,
+    "upper": 0.554171294965564,
+    "gate_on": "reservation"
+  },
+  "fill_model": {
+    "use_no_prints": false,
+    "strict_cross": false,
+    "min_cross_ticks": 1,
+    "base_order_size": 3,
+    "per_trade_cap": 1
+  }
+}
